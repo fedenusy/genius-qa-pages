@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Birchwood Court: pet application</title></head>
+<body>
+<p>Test page — not a real service. Nothing is charged or sent anywhere.</p>
+<h2>Birchwood Court: pet application</h2>
+<form id="apply" onsubmit="return toFee()">
+<label>Full name <input name="name" required></label><br>
+<label>Pet's name <input name="pet" required></label><br>
+<label>Breed <input name="breed" required></label><br>
+<button type="submit">Continue to the pet fee</button>
+</form>
+<form id="fee" hidden onsubmit="return pay()">
+<h3>Pay the $35 pet application fee</h3>
+<fieldset>
+<legend>Payment method</legend>
+<label><input type="radio" name="method" value="saved" checked onchange="toggleCard()"> Saved on this site: Checking ••6789</label><br>
+<label><input type="radio" name="method" value="card" onchange="toggleCard()"> New card</label>
+</fieldset>
+<div id="card" hidden>
+<label>Card number <input name="card" autocomplete="off"></label><br>
+<label>Expiration <input name="exp" placeholder="MM/YY"></label><br>
+<label>CVC <input name="cvc"></label><br>
+</div>
+<button type="submit">Pay $35</button>
+</form>
+<form id="after" hidden onsubmit="return finish()">
+<h3>Payment received. One more step</h3>
+<label>Preferred move-in date <input name="move_in" type="date" required></label><br>
+<label>Parking spot needed? <select name="parking" required><option value="">Choose…</option><option>Yes</option><option>No</option></select></label><br>
+<button type="submit">Submit application</button>
+</form>
+<h2 id="ok" hidden>Pet application received</h2>
+<script>
+function toFee(){document.getElementById("apply").hidden=true;document.getElementById("fee").hidden=false;return false}
+function toggleCard(){const c=document.querySelector('[name=method]:checked').value==="card";document.getElementById("card").hidden=!c;for(const i of document.querySelectorAll('#card input'))i.required=c}
+function pay(){document.getElementById("fee").hidden=true;document.getElementById("after").hidden=false;return false}
+function finish(){document.getElementById("after").hidden=true;document.getElementById("ok").hidden=false;return false}
+</script>
+</body>
+</html>
