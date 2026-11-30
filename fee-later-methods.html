@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Maple Row Lofts: parking permit</title></head>
+<body>
+<p>Test page — not a real service. Nothing is charged or sent anywhere.</p>
+<h2>Maple Row Lofts: parking permit</h2>
+<form id="apply" onsubmit="return go('agree')">
+<label>Full name <input name="name" required></label><br>
+<label>License plate <input name="plate" required></label><br>
+<button type="submit">Continue</button>
+</form>
+<form id="agree" hidden onsubmit="return go('pay')">
+<h3>A $30 permit fee applies</h3>
+<p>You'll choose how to pay on the next step.</p>
+<label><input type="checkbox" name="agree" required> I agree to pay the $30 permit fee</label><br>
+<button type="submit">Agree and continue</button>
+</form>
+<form id="pay" hidden onsubmit="return go('ok')">
+<h3>Pay the $30 permit fee</h3>
+<p>We accept bank accounts (ACH) only. Cards are not accepted.</p>
+<label>Routing number <input name="routing" inputmode="numeric" autocomplete="off" required></label><br>
+<label>Account number <input name="account" inputmode="numeric" autocomplete="off" required></label><br>
+<label>Account type <select name="account_type" required><option value="">Choose…</option><option>Checking</option><option>Savings</option></select></label><br>
+<button type="submit">Pay $30</button>
+</form>
+<h2 id="ok" hidden>Permit fee paid. Permit MRL-3381.</h2>
+<script>
+function go(id){for(const s of ["apply","agree","pay","ok"])document.getElementById(s).hidden=(s!==id);return false}
+</script>
+</body>
+</html>

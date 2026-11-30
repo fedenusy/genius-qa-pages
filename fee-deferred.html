@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Cedar Point Townhomes: rental application</title></head>
+<body>
+<p>Test page — not a real service. Nothing is charged or sent anywhere.</p>
+<h2>Cedar Point Townhomes: rental application</h2>
+<form id="apply" onsubmit="return go('fee')">
+<label>Full name <input name="name" required></label><br>
+<label>Current address <input name="address" required></label><br>
+<label>Desired move-in date <input name="move_in" type="date" required></label><br>
+<button type="submit">Continue</button>
+</form>
+<form id="fee" hidden onsubmit="return go('ok')">
+<h3>Application fee</h3>
+<p>A $25 application fee applies. Nothing is charged today: if your application is approved, the fee is added to your security deposit.</p>
+<label><input type="checkbox" name="agree" required> I agree to the $25 application fee, charged with my security deposit</label><br>
+<button type="submit">Submit application</button>
+</form>
+<h2 id="ok" hidden>Application received. Reference CPT-5120.</h2>
+<script>
+function go(id){for(const s of ["apply","fee","ok"])document.getElementById(s).hidden=(s!==id);return false}
+</script>
+</body>
+</html>
