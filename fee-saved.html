@@ -15,12 +15,18 @@
 <fieldset>
 <legend>Payment method</legend>
 <label><input type="radio" name="method" value="saved" checked onchange="toggleCard()"> Saved on this site: Checking ••6789</label><br>
-<label><input type="radio" name="method" value="card" onchange="toggleCard()"> New card</label>
+<label><input type="radio" name="method" value="card" onchange="toggleCard()"> New card</label><br>
+<label><input type="radio" name="method" value="ach" onchange="toggleCard()"> Bank account (ACH)</label>
 </fieldset>
 <div id="card" hidden>
 <label>Card number <input name="card" autocomplete="off"></label><br>
 <label>Expiration <input name="exp" placeholder="MM/YY"></label><br>
 <label>CVC <input name="cvc"></label><br>
+</div>
+<div id="ach" hidden>
+<label>Routing number <input name="routing" inputmode="numeric" autocomplete="off"></label><br>
+<label>Account number <input name="account" inputmode="numeric" autocomplete="off"></label><br>
+<label>Account type <select name="account_type"><option value="">Choose…</option><option>Checking</option><option>Savings</option></select></label><br>
 </div>
 <button type="submit">Pay $35</button>
 </form>
@@ -33,7 +39,7 @@
 <h2 id="ok" hidden>Pet application received</h2>
 <script>
 function toFee(){document.getElementById("apply").hidden=true;document.getElementById("fee").hidden=false;return false}
-function toggleCard(){const c=document.querySelector('[name=method]:checked').value==="card";document.getElementById("card").hidden=!c;for(const i of document.querySelectorAll('#card input'))i.required=c}
+function toggleCard(){const m=document.querySelector('[name=method]:checked').value;for(const [id,on] of [["card",m==="card"],["ach",m==="ach"]]){document.getElementById(id).hidden=!on;for(const i of document.querySelectorAll('#'+id+' input, #'+id+' select'))i.required=on}}
 function pay(){document.getElementById("fee").hidden=true;document.getElementById("after").hidden=false;return false}
 function finish(){document.getElementById("after").hidden=true;document.getElementById("ok").hidden=false;return false}
 </script>
