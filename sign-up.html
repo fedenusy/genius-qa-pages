@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create account | Nowhere Test Outfitters</title><meta property="og:site_name" content="Nowhere Test Outfitters"></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Outfitters</h1>
+<form id="u" onsubmit="return next()">
+<p>Sign in or create your account</p>
+<label>Phone or email <input name="user" autocomplete="off"></label><br>
+<button type="submit">Continue</button></form>
+<form id="s" hidden onsubmit="return create()">
+<h2>Create your account</h2>
+<p>Email <span id="who"></span> <a href="#" onclick="return change()">Change</a></p>
+<label>First name <input name="first" autocomplete="off"></label><br>
+<label>Last name <input name="last" autocomplete="off"></label><br>
+<label>Country / region <select name="country"><option value="">Select</option><option>Mexico</option><option>Canada (Quebec)</option><option>Canada (not Quebec)</option><option>United States</option><option>International visitor</option><option>Puerto Rico</option></select></label><br>
+<label>Phone number <input name="phone" type="tel" autocomplete="off"></label><br>
+<label>Create a password <input name="password" type="password" autocomplete="off"></label><br>
+<p id="err" hidden>Fill in every field.</p>
+<button type="submit">Create account</button></form>
+<h2 id="ok" hidden>Account created</h2>
+<script>
+function $(i){return document.getElementById(i)}
+function next(){var v=$("u").user.value.trim();if(!v)return false;$("who").textContent=v;$("u").hidden=true;$("s").hidden=false;return false}
+function change(){$("s").hidden=true;$("u").hidden=false;return false}
+function create(){var f=$("s");if(!f.first.value||!f.last.value||!f.country.value||!f.phone.value||!f.password.value){$("err").hidden=false;return false}f.hidden=true;$("ok").hidden=false;return false}
+</script></body></html>
