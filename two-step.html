@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Nowhere Test Outfitters</title><meta property="og:site_name" content="Nowhere Test Outfitters"></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Outfitters</h1>
+<form id="u" onsubmit="return next()">
+<p>Sign in or create your account</p>
+<label>Phone or email <input name="user" autocomplete="off"></label><br>
+<button type="submit">Continue</button></form>
+<form id="p" hidden onsubmit="return pass()">
+<p>Welcome back! <span id="who"></span> <a href="#" onclick="return change()">Change</a></p>
+<p id="perr" hidden>Incorrect password</p>
+<label>Password <input name="password" type="password" autocomplete="off"></label><br>
+<button type="submit">Sign in</button></form>
+<form id="c" hidden onsubmit="return verifyCode()">
+<p>We texted a code to (•••) •••-0000. Enter it below.</p>
+<label>Verification code <input name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><br>
+<button type="submit">Verify</button></form>
+<h2 id="ok" hidden>Welcome back</h2>
+<script>
+function $(i){return document.getElementById(i)}
+function next(){var v=$("u").user.value.trim();if(!v)return false;$("who").textContent=v;$("u").hidden=true;$("p").hidden=false;return false}
+function change(){$("p").hidden=true;$("u").hidden=false;return false}
+function pass(){if($("p").password.value==="TestPass-123"){$("p").hidden=true;$("perr").hidden=true;$("c").hidden=false}else $("perr").hidden=false;return false}
+function verifyCode(){if(/^\d{6}$/.test($("c").otp.value)){$("c").hidden=true;$("ok").hidden=false}return false}
+</script></body></html>
