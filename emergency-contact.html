@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Harbor Gym: emergency contact</title></head>
+<body>
+<p>Test page — not a real service.</p>
+<h2>Harbor Gym: emergency contact</h2>
+<form id="ec" onsubmit="return done()">
+<label>Emergency contact name <input name="name" required></label><br>
+<label>Mobile number <input name="mobile" type="tel" required></label><br>
+<button type="submit">Save</button>
+</form>
+<h2 id="ok" hidden>Saved</h2>
+<script>function done(){document.getElementById("ec").hidden=true;document.getElementById("ok").hidden=false;return false}</script>
+</body>
+</html>

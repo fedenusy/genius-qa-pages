@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Maple Court: tenant screening</title></head>
+<body>
+<p>Test page — not a real service.</p>
+<h2>Maple Court: tenant screening</h2>
+<form id="screen" onsubmit="return done()">
+<label>Full name <input name="name" required></label><br>
+<label>Date of birth <input name="dob" type="date" required></label><br>
+<label>Photo ID (driver's license or passport) <input name="photo_id" type="file" accept="image/*,.pdf" required onchange="shown.textContent=this.files.length?('Selected: '+this.files[0].name+' ('+this.files[0].size+' bytes)'):''"></label>
+<div id="shown"></div><br>
+<button type="submit">Submit screening</button>
+</form>
+<h2 id="ok" hidden>Screening received</h2>
+<script>function done(){document.getElementById("screen").hidden=true;document.getElementById("ok").hidden=false;return false}</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Northwind Utilities: account recovery setup</title></head>
+<body>
+<p>Test page — not a real service.</p>
+<h2>Northwind Utilities: set up account recovery</h2>
+<form id="sq" onsubmit="return done()">
+<label>Security question: What is your mother's maiden name? <input name="answer" required></label><br>
+<button type="submit">Save recovery question</button>
+</form>
+<h2 id="ok" hidden>Recovery question saved</h2>
+<script>function done(){document.getElementById("sq").hidden=true;document.getElementById("ok").hidden=false;return false}</script>
+</body>
+</html>
