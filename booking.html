@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fade Theory Barbers: book an appointment</title></head>
+<body>
+<p>Test page — not a real service.</p>
+<h2>Fade Theory Barbers: book an appointment</h2>
+<form id="pick" onsubmit="return go('review')">
+<p>Choose a service</p>
+<label><input type="radio" name="service" value="cut" required> Men's haircut · 45 min · $50.00+</label><br>
+<label><input type="radio" name="service" value="beard"> Beard trim · 20 min · $25.00+</label><br>
+<label>Time <select name="time" required><option value="">Pick a time</option><option>Tue, Dec 15, 3:00 PM</option><option>Tue, Dec 15, 4:30 PM</option></select></label><br>
+<button type="submit">Continue</button>
+</form>
+<form id="review" hidden onsubmit="return go('ok')">
+<h3>Review and book</h3>
+<p id="summary"></p>
+<p>Pay at the shop after your visit.</p>
+<p>Cancel at least 24 hours ahead, or a $20 late-cancellation fee applies.</p>
+<button type="submit">Book appointment</button>
+</form>
+<h2 id="ok" hidden>You're booked. Confirmation FTB-2207.</h2>
+<script>
+function go(id){
+  if(id==="review"){const f=document.getElementById("pick");const s=f.service.value==="cut"?"Men's haircut · 45 min · $50.00+":"Beard trim · 20 min · $25.00+";document.getElementById("summary").textContent=s+" · "+f.time.value}
+  for(const s of ["pick","review","ok"])document.getElementById(s).hidden=(s!==id);return false}
+</script>
+</body>
+</html>
