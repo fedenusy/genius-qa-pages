@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verify it's you | Nowhere Test Outfitters</title><meta property="og:site_name" content="Nowhere Test Outfitters"></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Outfitters</h1>
+<form id="f" onsubmit="return verifyCode()">
+<p>Enter the 6-digit code from your authenticator app. Any 6 digits work on this test page.</p>
+<label>Verification code <input name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><br>
+<button type="submit">Verify</button>
+</form>
+<h2 id="ok" hidden>Welcome back</h2>
+<script>
+function verifyCode(){const v=document.getElementById("f").otp.value;if(/^\d{6}$/.test(v)){document.getElementById("f").hidden=true;document.getElementById("ok").hidden=false}return false}
+</script>
+</body></html>
