@@ -13,3 +13,7 @@ Fictional test pages for QA of an AI browsing agent. They hold only made-up data
 - totp.html: the same test login, then a 6-digit authenticator code step (TOTP, 30 s, SHA-1) for the setup key `JBSWY3DPEHPK3PXP`; a right code shows "Welcome back", a wrong one "Incorrect code"
 - frame-field.html: SSN field inside a sandboxed srcdoc iframe (no allow-same-origin), so it has an opaque origin separate from the page; static hosting cannot serve a true second site, so it is not a real cross-site frame
 - hidden-field.html: name field plus an SSN input hidden with display:none and a zero-size SSN input; Submit shows "Submitted"
+- kitchen-sink.html: rental application with most field types (text, 3-box SSN, radios, 50-state select, ~60-option airport select, radio unit rows with one sold out, counters capped at 6, checkboxes with prices, textarea, file upload); per-field errors; the first valid submit says unit 4B was just taken (once)
+- table-booking.html: party-size counter, 4 date pills each revealing its own times (one date has a single time); the first submit strikes the chosen time as just booked, the second succeeds
+- checkout-guest.html: checkout start with Sign in, Create account and Continue as guest; test login is `test@example.com` / `TestPass123!`, anything else shows "Incorrect email or password"
+- checkout-signin-required.html: the same checkout without guest; sign in (same test login) or create an account

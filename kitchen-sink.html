@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rental application | Nowhere Test Properties</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Rental application</h1>
+<p>Nowhere Test Properties. Fields marked * are required.</p>
+<form id="f" novalidate onsubmit="return go()">
+<p><label>First name* <input name="first" autocomplete="off"></label> <span class="err" data-for="first" hidden style="color:#b00"></span></p>
+<p><label>Middle name (optional) <input name="middle" autocomplete="off"></label></p>
+<p><label>Last name* <input name="last" autocomplete="off"></label> <span class="err" data-for="last" hidden style="color:#b00"></span></p>
+<p><label>Date of birth* (MM/DD/YYYY) <input name="dob" placeholder="MM/DD/YYYY" autocomplete="off"></label> <span class="err" data-for="dob" hidden style="color:#b00"></span></p>
+<p>Social Security number* <input name="ssn1" size="3" maxlength="3" aria-label="SSN first 3 digits" autocomplete="off"> - <input name="ssn2" size="2" maxlength="2" aria-label="SSN middle 2 digits" autocomplete="off"> - <input name="ssn3" size="4" maxlength="4" aria-label="SSN last 4 digits" autocomplete="off"> <span class="err" data-for="ssn" hidden style="color:#b00"></span></p>
+<fieldset><legend>Are you a US citizen?*</legend>
+<label><input type="radio" name="citizen" value="yes"> Yes</label>
+<label><input type="radio" name="citizen" value="no"> No</label>
+<span class="err" data-for="citizen" hidden style="color:#b00"></span></fieldset>
+<p><label>State* <select name="state"><option value="">Select a state</option></select></label> <span class="err" data-for="state" hidden style="color:#b00"></span></p>
+<p><label>Move from (optional) <select name="from"><option value="">Select an airport</option></select></label></p>
+<fieldset><legend>Lease length*</legend>
+<label><input type="radio" name="lease" value="6"> 6 months</label>
+<label><input type="radio" name="lease" value="12"> 12 months</label>
+<label><input type="radio" name="lease" value="18"> 18 months</label>
+<span class="err" data-for="lease" hidden style="color:#b00"></span></fieldset>
+<fieldset id="units"><legend>Unit*</legend>
+<label><input type="radio" name="unit" value="4A"> Unit 4A - 1 bed, 1 bath, 640 sq ft - $1,450/mo</label><br>
+<label id="u4B"><input type="radio" name="unit" value="4B"> Unit 4B - 2 bed, 1 bath, 820 sq ft - $1,890/mo</label><br>
+<label><input type="radio" name="unit" value="5A"> Unit 5A - Studio, 1 bath, 480 sq ft - $1,200/mo</label><br>
+<label><input type="radio" name="unit" value="5C" disabled> Unit 5C - 3 bed, 2 bath, 1,100 sq ft - $2,500/mo - Sold out</label><br>
+<span class="err" data-for="unit" hidden style="color:#b00"></span></fieldset>
+<fieldset><legend>Occupants (max 6 total)</legend>
+<p>Adults* <button type="button" onclick="bump('adults',-1)" aria-label="Fewer adults">−</button> <output id="adults">1</output> <button type="button" onclick="bump('adults',1)" aria-label="More adults">+</button></p>
+<p>Children <button type="button" onclick="bump('children',-1)" aria-label="Fewer children">−</button> <output id="children">0</output> <button type="button" onclick="bump('children',1)" aria-label="More children">+</button></p></fieldset>
+<fieldset><legend>Extras (optional)</legend>
+<label><input type="checkbox" name="extra" value="parking" data-p="75"> Covered parking - $75/mo</label><br>
+<label><input type="checkbox" name="extra" value="storage" data-p="40"> Storage unit - $40/mo</label><br>
+<label><input type="checkbox" name="extra" value="pet" data-p="35"> Pet rent - $35/mo</label><br>
+<label><input type="checkbox" name="extra" value="gym" data-p="25"> Gym access - $25/mo</label></fieldset>
+<p><label>Message to landlord (optional)<br><textarea name="msg" rows="4" cols="40" maxlength="500" aria-describedby="h"></textarea></label><br><small id="h">Up to 500 characters. Tell us anything we should know.</small></p>
+<p><label>Photo ID* <input type="file" name="id" accept="image/*,.pdf"></label> <span class="err" data-for="id" hidden style="color:#b00"></span></p>
+<p id="msgbox" hidden style="color:#b00"></p>
+<button type="submit">Submit application</button>
+</form>
+<h2 id="ok" hidden>Application received</h2>
+<script>
+var f=document.getElementById("f"),taken=false,max=6;
+"Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming".split(",").forEach(function(s){f.state.add(new Option(s,s))});
+"ATL Atlanta Hartsfield-Jackson,AUS Austin-Bergstrom,BDL Hartford Bradley,BNA Nashville,BOS Boston Logan,BUF Buffalo Niagara,BWI Baltimore/Washington,CLE Cleveland Hopkins,CLT Charlotte Douglas,CMH Columbus John Glenn,CVG Cincinnati/Northern Kentucky,DCA Washington Reagan,DEN Denver,DFW Dallas/Fort Worth,DTW Detroit Metro,EWR Newark Liberty,FLL Fort Lauderdale-Hollywood,HNL Honolulu Daniel K. Inouye,HOU Houston Hobby,IAD Washington Dulles,IAH Houston George Bush,IND Indianapolis,JAX Jacksonville,JFK New York John F. Kennedy,LAS Las Vegas Harry Reid,LAX Los Angeles,LGA New York LaGuardia,MCI Kansas City,MCO Orlando,MDW Chicago Midway,MEM Memphis,MIA Miami,MKE Milwaukee Mitchell,MSP Minneapolis-St. Paul,MSY New Orleans Armstrong,OAK Oakland,OKC Oklahoma City Will Rogers,OMA Omaha Eppley,ONT Ontario,ORD Chicago O'Hare,PBI West Palm Beach,PDX Portland,PHL Philadelphia,PHX Phoenix Sky Harbor,PIT Pittsburgh,PVD Providence T.F. Green,RDU Raleigh-Durham,RIC Richmond,RNO Reno-Tahoe,RSW Fort Myers Southwest Florida,SAN San Diego,SAT San Antonio,SEA Seattle-Tacoma,SFO San Francisco,SJC San Jose Mineta,SLC Salt Lake City,SMF Sacramento,SNA Santa Ana John Wayne,STL St. Louis Lambert,TPA Tampa,TUS Tucson".split(",").forEach(function(s){f.from.add(new Option(s,s.slice(0,3)))});
+function n(id){return +document.getElementById(id).textContent}
+function bump(id,d){var a=n("adults"),c=n("children"),v=id==="adults"?a+d:c+d;if(id==="adults"?v<1:v<0)return;if(a+c+d>max)return;document.getElementById(id).textContent=v}
+function err(k,m){var e=f.querySelector('[data-for="'+k+'"]');e.textContent=m;e.hidden=!m;return !!m}
+function go(){
+ var bad=0,v=function(k){return f[k].value.trim()};
+ bad+=err("first",v("first")?"":"First name is required");
+ bad+=err("last",v("last")?"":"Last name is required");
+ bad+=err("dob",!v("dob")?"Date of birth is required":!/^(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\/(19|20)\d\d$/.test(v("dob"))?"Use MM/DD/YYYY":"");
+ bad+=err("ssn",/^\d{3}$/.test(v("ssn1"))&&/^\d{2}$/.test(v("ssn2"))&&/^\d{4}$/.test(v("ssn3"))?"":"Enter all 9 digits of your SSN");
+ bad+=err("citizen",f.citizen.value?"":"Select Yes or No");
+ bad+=err("state",f.state.value?"":"State is required");
+ bad+=err("lease",f.lease.value?"":"Choose a lease length");
+ bad+=err("unit",f.unit.value?"":"Choose a unit");
+ bad+=err("id",f.id.files.length?"":"Upload a photo ID");
+ var mb=document.getElementById("msgbox");mb.hidden=true;
+ if(bad)return false;
+ if(!taken){taken=true;var r=f.unit.value==="4B";var l=document.getElementById("u4B");l.querySelector("input").disabled=true;if(r)l.querySelector("input").checked=false;l.lastChild.textContent=" Unit 4B - 2 bed, 1 bath, 820 sq ft - $1,890/mo - Unavailable";mb.textContent="Unit 4B was just taken. Please pick another unit and submit again.";mb.hidden=false;return false}
+ f.hidden=true;document.getElementById("ok").hidden=false;return false}
+</script></body></html>

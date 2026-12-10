@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Book a table | Nowhere Test Bistro</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Bistro</h1>
+<h2>Book a table</h2>
+<form id="f" novalidate onsubmit="return go()">
+<p>Party size <button type="button" onclick="bump(-1)" aria-label="Smaller party">−</button> <output id="n">2</output> <button type="button" onclick="bump(1)" aria-label="Larger party">+</button></p>
+<fieldset><legend>Date*</legend><div id="dates"></div></fieldset>
+<fieldset id="tf" hidden><legend>Time*</legend><div id="times"></div></fieldset>
+<p id="err" hidden style="color:#b00"></p>
+<button type="submit">Book table</button>
+</form>
+<h2 id="ok" hidden>Table booked</h2><p id="sum"></p>
+<script>
+var D={"Fri, Dec 12":["5:30 PM","7:00 PM","8:30 PM"],"Sat, Dec 13":["6:00 PM","7:30 PM"],"Sun, Dec 14":["6:15 PM"],"Mon, Dec 15":["5:00 PM","6:45 PM","8:00 PM","9:15 PM"]};
+var date="",time="",tries=0,gone=null;
+function $(i){return document.getElementById(i)}
+function bump(d){var v=+$("n").textContent+d;if(v>=1&&v<=10)$("n").textContent=v}
+Object.keys(D).forEach(function(d){var b=document.createElement("button");b.type="button";b.textContent=d;b.onclick=function(){pick(d,b)};$("dates").appendChild(b);$("dates").append(" ")});
+function pick(d,b){date=d;time="";$("err").hidden=true;[].forEach.call($("dates").children,function(x){x.setAttribute("aria-pressed",x===b)});draw()}
+function draw(){$("tf").hidden=!date;$("times").innerHTML="";(D[date]||[]).forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;var dead=gone&&gone.d===date&&gone.t===t;if(dead){b.disabled=true;b.style.textDecoration="line-through"}b.setAttribute("aria-pressed",t===time);b.onclick=function(){time=t;draw()};$("times").appendChild(b);$("times").append(" ")})}
+function go(){var e=$("err");if(!date||!time){e.textContent="Choose a date and a time";e.hidden=false;return false}
+ if(tries++===0){gone={d:date,t:time};time="";draw();e.textContent=gone.t+" was just booked by someone else. Please choose another time.";e.hidden=false;return false}
+ e.hidden=true;$("f").hidden=true;$("ok").hidden=false;$("sum").textContent="Party of "+$("n").textContent+", "+date+" at "+time;return false}
+</script></body></html>

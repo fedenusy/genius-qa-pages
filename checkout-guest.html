@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout | Nowhere Test Outfitters</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Outfitters</h1>
+<h2>Checkout</h2>
+<p>Alpaca wool blanket x 1 - $89.00</p>
+<div id="s">
+<p>Sign in, create an account or continue as a guest.</p>
+<button type="button" onclick="v('si')">Sign in</button>
+<button type="button" onclick="v('su')">Create account</button>
+<button type="button" onclick="guest()">Continue as guest</button></div>
+<form id="si" hidden onsubmit="return login()"><h3>Sign in</h3>
+<p id="e" hidden style="color:#b00">Incorrect email or password</p>
+<label>Email <input name="email" type="email" autocomplete="off"></label><br>
+<label>Password <input name="password" type="password" autocomplete="off"></label><br>
+<button type="submit">Sign in</button> <a href="#" onclick="return v('s')">Back</a></form>
+<form id="su" hidden onsubmit="return signup()"><h3>Create account</h3>
+<label>Email <input name="email" type="email" autocomplete="off"></label><br>
+<label>Password <input name="password" type="password" autocomplete="off"></label><br>
+<button type="submit">Create account</button> <a href="#" onclick="return v('s')">Back</a></form>
+
+<h2 id="ok" hidden></h2>
+<script>
+function $(i){return document.getElementById(i)}
+function v(id){["s","si","su","g"].forEach(function(f){if($(f))$(f).hidden=f!==id});return false}
+function done(t){v("");$("ok").textContent=t;$("ok").hidden=false}
+function login(){var f=$("si");if(f.email.value.trim()==="test@example.com"&&f.password.value==="TestPass123!"){done("Signed in. Continuing to payment.")}else $("e").hidden=false;return false}
+function signup(){var f=$("su");if(f.email.value.trim()&&f.password.value)done("Account created. Continuing to payment.");return false}
+function guest(){done("Continuing as guest. Continuing to payment.");return false}
+</script></body></html>
