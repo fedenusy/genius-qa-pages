@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Nowhere Test Outfitters</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Outfitters</h1>
+<form id="e" onsubmit="return next()">
+<label>Email <input name="email" type="email" required></label><br>
+<button type="submit">Continue</button></form>
+<form id="c" hidden onsubmit="return verify()">
+<p>We emailed you a one-time code. Example: 123456. Any 6 digits work on this test page.</p>
+<p id="bad" hidden style="color:#b00">Enter the 6-digit code.</p>
+<label>One-time code <input name="otp" maxlength="7" placeholder="123456" autocomplete="off"></label><br>
+<button type="submit">Verify</button></form>
+<h2 id="ok" hidden>Welcome back</h2>
+<script>
+function $(i){return document.getElementById(i)}
+function next(){$("e").hidden=true;$("c").hidden=false;return false}
+function verify(){if(/^\d{6}$/.test($("c").otp.value)){$("c").hidden=true;$("ok").hidden=false}else $("bad").hidden=false;return false}
+</script></body></html>

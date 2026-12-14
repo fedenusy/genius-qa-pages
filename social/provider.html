@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fake provider sign-in</title></head><body>
+<h2 id="t"></h2>
+<p>Test provider, not the real one.</p>
+<form onsubmit="return done()">
+<label>Email <input name="email" type="email" required></label><br>
+<label>Password <input name="pw" type="password" required></label><br>
+<button type="submit">Sign in</button></form>
+<script>
+var p=new URLSearchParams(location.search).get("p")||"Provider";
+document.getElementById("t").textContent="Sign in with "+p+" (fake)";
+function done(){parent.postMessage({signedIn:true,provider:p},"*");document.body.innerHTML="<p>Signed in with "+p+".</p>";return false}
+</script></body></html>

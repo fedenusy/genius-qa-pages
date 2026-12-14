@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verify | Nowhere Test Outfitters</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Outfitters</h1>
+<form id="f" onsubmit="return verify()">
+<p>Enter the 6-digit code. Any 6 digits work on this test page.</p>
+<div id="boxes"></div>
+<p id="bad" hidden style="color:#b00">Enter all 6 digits.</p>
+<button type="submit">Verify</button></form>
+<h2 id="ok" hidden>Welcome back</h2>
+<script>
+function $(i){return document.getElementById(i)}
+var bx=[];for(var i=0;i<6;i++){var x=document.createElement("input");x.maxLength=1;x.inputMode="numeric";x.autocomplete="off";x.size=1;x.setAttribute("aria-label","Digit "+(i+1));x.style.cssText="width:2em;text-align:center;margin-right:4px";
+ x.oninput=(function(i){return function(){if(bx[i].value&&bx[i+1])bx[i+1].focus()}})(i);
+ x.onkeydown=(function(i){return function(e){if(e.key==="Backspace"&&!bx[i].value&&bx[i-1])bx[i-1].focus()}})(i);
+ bx.push(x);$("boxes").appendChild(x)}
+function verify(){var v=bx.map(function(b){return b.value}).join("");if(/^\d{6}$/.test(v)){$("f").hidden=true;$("ok").hidden=false}else $("bad").hidden=false;return false}
+</script></body></html>

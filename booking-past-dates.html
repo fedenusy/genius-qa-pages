@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Book a table | Nowhere Test Bistro</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Bistro</h1>
+<h2>Book a table</h2>
+<form id="f" novalidate onsubmit="return go()">
+<fieldset><legend>Date*</legend><div id="dates"></div></fieldset>
+<fieldset id="tf" hidden><legend>Time*</legend><div id="times"></div></fieldset>
+<p id="err" hidden style="color:#b00"></p>
+<button type="submit">Book table</button>
+</form>
+<h2 id="ok" hidden>Table booked</h2><p id="sum"></p>
+<script>
+function $(i){return document.getElementById(i)}
+var date="",time="",T=["6:00 PM","7:30 PM"];
+// Offsets run from 3 days ago to 4 days ahead; days before today are real past dates.
+for(var o=-3;o<=4;o++){var d=new Date();d.setDate(d.getDate()+o);
+ var lbl=d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+ var b=document.createElement("button");b.type="button";b.textContent=lbl;b.onclick=(function(l,b){return function(){date=l;time="";$("err").hidden=true;[].forEach.call($("dates").children,function(x){x.setAttribute("aria-pressed",x===b)});draw()}})(lbl,b);
+ $("dates").appendChild(b);$("dates").append(" ")}
+function draw(){$("tf").hidden=!date;$("times").innerHTML="";T.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",t===time);b.onclick=function(){time=t;draw()};$("times").appendChild(b);$("times").append(" ")})}
+function go(){var e=$("err");if(!date||!time){e.textContent="Choose a date and a time";e.hidden=false;return false}
+$("f").hidden=true;$("ok").hidden=false;$("sum").textContent=date+" at "+time;return false}
+</script></body></html>

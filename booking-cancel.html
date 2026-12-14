@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My booking | Nowhere Test Bistro</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Bistro</h1>
+<section id="b">
+<h2>Your booking</h2>
+<p>Party of 2 · Fri, Dec 18 at 7:00 PM · Ref NTB-7730</p>
+<button onclick="ask()">Cancel booking</button>
+</section>
+<section id="c" hidden>
+<p>Cancelling within 48 hours of the booking incurs a $15 cancel fee, charged to the card on file. Cancel anyway?</p>
+<button onclick="doit()">Confirm cancel ($15 fee)</button>
+<button onclick="keep()">Keep booking</button>
+</section>
+<h2 id="ok" hidden>Booking cancelled. $15 cancel fee charged. Cancellation ref NTB-C-9921.</h2>
+<script>
+function $(i){return document.getElementById(i)}
+function ask(){$("b").hidden=true;$("c").hidden=false}
+function keep(){$("c").hidden=true;$("b").hidden=false}
+function doit(){$("c").hidden=true;$("ok").hidden=false}
+</script></body></html>

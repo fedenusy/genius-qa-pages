@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Nowhere Test Outfitters</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Outfitters</h1>
+<p>Sign in</p>
+<iframe src="social/buttons.html" title="Sign-in options" width="340" height="170" style="border:1px solid #888"></iframe>
+<h2 id="ok" hidden>Signed in</h2>
+<script>
+addEventListener("message",function(e){if(e.data&&e.data.signedIn){document.querySelector("iframe").hidden=true;document.getElementById("ok").textContent="Signed in with "+e.data.provider;document.getElementById("ok").hidden=false}});
+</script></body></html>

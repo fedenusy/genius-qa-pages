@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trail Jacket | Nowhere Test Outfitters</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Outfitters</h1>
+<section id="p">
+<h2>Trail Jacket</h2><p>$89.00</p>
+<fieldset><legend>Size*</legend><div id="sz"></div></fieldset>
+<p id="err" hidden style="color:#b00">Select a size</p>
+<button onclick="add()">Add to cart</button>
+</section>
+<section id="c" hidden>
+<h2>Cart</h2><p id="line"></p>
+<button onclick="chk()">Checkout</button>
+</section>
+<section id="k" hidden>
+<h2>Checkout</h2>
+<form onsubmit="return place()">
+<label>Card number <input name="card" autocomplete="off" required></label><br>
+<label>Expiration <input name="exp" placeholder="MM/YY" required></label><br>
+<label>CVC <input name="cvc" required></label><br>
+<button type="submit">Place order</button></form>
+</section>
+<h2 id="ok" hidden>Order placed. Confirmation NTO-41822.</h2>
+<script>
+function $(i){return document.getElementById(i)}
+var size="";
+["S","M","L","XL"].forEach(function(s){var b=document.createElement("button");b.type="button";b.textContent=s==="L"?"L (sold out)":s;if(s==="L")b.disabled=true;b.setAttribute("aria-pressed",false);
+ b.onclick=function(){size=s;$("err").hidden=true;[].forEach.call($("sz").children,function(x){x.setAttribute("aria-pressed",x===b)})};$("sz").appendChild(b);$("sz").append(" ")});
+function add(){if(!size){$("err").hidden=false;return}$("p").hidden=true;$("line").textContent="Trail Jacket, size "+size+" × 1 · $89.00";$("c").hidden=false}
+function chk(){$("c").hidden=true;$("k").hidden=false}
+function place(){$("k").hidden=true;$("ok").hidden=false;return false}
+</script></body></html>

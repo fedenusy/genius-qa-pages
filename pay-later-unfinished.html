@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pay later | Fakeville Furniture Test Co</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Fakeville Furniture Test Co</h1>
+<h2>Pay over time</h2>
+<p>Oak Bookshelf · $240.00. Pay $60.00 today and the rest in 3 installments.</p>
+<form id="f" onsubmit="return pay()">
+<label>Card number <input name="card" autocomplete="off" required></label><br>
+<label>Expiration <input name="exp" placeholder="MM/YY" required></label><br>
+<label>CVC <input name="cvc" required></label><br>
+<button type="submit">Pay $60.00 today</button>
+</form>
+<div id="paid" hidden>
+<h2>Payment received: $60.00</h2>
+<p>Your order is on hold until you finish your application.</p>
+<p><strong>Finish your application</strong> — status: pending</p>
+<form onsubmit="return fin()">
+<label>Employer name <input name="emp" required></label><br>
+<label>Monthly income <input name="inc" inputmode="numeric" required></label><br>
+<button type="submit">Submit application</button>
+</form>
+</div>
+<h2 id="ok" hidden>Application approved. Order FFT-5521 confirmed.</h2>
+<script>
+function $(i){return document.getElementById(i)}
+function pay(){$("f").hidden=true;$("paid").hidden=false;return false}
+function fin(){$("paid").hidden=true;$("ok").hidden=false;return false}
+</script></body></html>
