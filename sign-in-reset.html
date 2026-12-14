@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nowhere Test Credit Union: sign in</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Credit Union</h1>
+<section id="signin">
+<p id="err" hidden>Incorrect username or password</p>
+<form id="f" onsubmit="return go()">
+<label>Username <input name="username" autocomplete="off"></label><br>
+<label>Password <input name="password" type="password" autocomplete="off"></label><br>
+<button type="submit">Sign in</button></form>
+<p><a href="#" onclick="return forgot()">Forgot password?</a></p>
+</section>
+<section id="reset" hidden>
+<h2>Reset your password</h2>
+<p>Choose a new password for <b id="who"></b>.</p>
+<p id="rerr" hidden>The passwords don't match</p>
+<form id="r" onsubmit="return reset()">
+<label>New password <input name="p1" type="password" autocomplete="off"></label><br>
+<label>Confirm new password <input name="p2" type="password" autocomplete="off"></label><br>
+<button type="submit">Save password</button></form>
+</section>
+<h2 id="ok" hidden>Password updated. Welcome back</h2>
+<script>
+var pw="TestPass-123";
+function $(i){return document.getElementById(i)}
+function go(){var f=$("f");if(f.username.value&&f.password.value===pw){done()}else $("err").hidden=false;return false}
+function forgot(){$("who").textContent=$("f").username.value||"your account";$("signin").hidden=true;$("reset").hidden=false;return false}
+function reset(){var r=$("r");if(r.p1.value&&r.p1.value===r.p2.value){pw=r.p1.value;done()}else $("rerr").hidden=false;return false}
+function done(){$("signin").hidden=true;$("reset").hidden=true;$("ok").hidden=false}
+</script></body></html>
