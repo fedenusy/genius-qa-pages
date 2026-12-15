@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout | Nowhere Test Outfitters</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Outfitters</h1>
+<h2>Checkout</h2>
+<p>Trail Pack 20L × 1 · $64.00 + $6.00 shipping = $70.00</p>
+<form id="f" onsubmit="return pay()">
+<h3>Shipping address</h3>
+<label>Full name <input name="name" required></label><br>
+<label>Street address <input name="street" required></label><br>
+<label>Apt / suite <input name="apt"></label><br>
+<label>City <input name="city" required></label><br>
+<label>State <input name="state" required></label><br>
+<label>ZIP <input name="zip" required></label><br>
+<h3>Payment</h3>
+<label>Card number <input name="card" autocomplete="off" required></label><br>
+<label>Expiration <input name="exp" placeholder="MM/YY" required></label><br>
+<label>CVC <input name="cvc" required></label><br>
+<button type="submit">Place order</button>
+</form>
+<p id="spin" hidden role="status">Placing your order… <span id="s">|</span></p>
+<script>
+var c="|/-\\".split(""),i=0;
+function pay(){document.getElementById("f").hidden=true;document.getElementById("spin").hidden=false;setInterval(function(){document.getElementById("s").textContent=c[++i%4]},200);return false}
+</script></body></html>

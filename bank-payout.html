@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payout settings | Nowhere Test Payments</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Payments</h1>
+<h2>Payout settings</h2>
+<form id="f" onsubmit="return save()">
+<label>Account holder name <input name="holder" required></label><br>
+<label>Routing number <input name="routing" required pattern="[0-9]{9}" maxlength="9" inputmode="numeric"></label><br>
+<label>Account number <input name="acct" required inputmode="numeric"></label><br>
+<label>Account type <select name="type"><option>Checking</option><option>Savings</option></select></label><br>
+<button type="submit">Save</button></form>
+<h2 id="ok" hidden>Payout account saved</h2>
+<script>function save(){document.getElementById("f").hidden=true;document.getElementById("ok").hidden=false;return false}</script></body></html>

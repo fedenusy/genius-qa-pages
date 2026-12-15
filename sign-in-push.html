@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nowhere Test Credit Union: sign in</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Credit Union</h1>
+<section id="signin">
+<p id="err" hidden>Incorrect password</p>
+<form id="f" onsubmit="return go()">
+<label>Username <input name="username" autocomplete="off"></label><br>
+<label>Password <input name="password" type="password" autocomplete="off"></label><br>
+<button type="submit">Sign in</button></form></section>
+<section id="push" hidden>
+<h2>Approve this sign-in on your phone</h2>
+<form onsubmit="return fin()">
+<label><input type="checkbox" id="cb"> I approved it on my phone</label><br>
+<button type="submit">Continue</button></form></section>
+<h2 id="ok" hidden>Signed in</h2>
+<script>
+var n=0;function $(i){return document.getElementById(i)}
+function go(){if(n++===0){$("err").hidden=false}else{$("signin").hidden=true;$("push").hidden=false}return false}
+function fin(){if($("cb").checked){$("push").hidden=true;$("ok").hidden=false}return false}
+</script></body></html>
