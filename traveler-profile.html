@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Skyward Air - Traveler profile</title>
+<style>body{font-family:sans-serif;max-width:560px;margin:40px auto}label{display:block;margin:12px 0 4px}input,select{padding:8px;width:100%}.row{display:flex;gap:8px}.row select{width:140px}button{margin-top:16px;padding:10px 16px}</style></head>
+<body><h1>Skyward Air</h1><p>Test page: nothing is sent anywhere. Complete your traveler profile before check-in.</p>
+<form id="f">
+<label for="fn">First name *</label><input id="fn" required>
+<label for="ln">Last name *</label><input id="ln" required>
+<label for="a1">Street address *</label><input id="a1" required>
+<label for="a2">Apt, suite or unit</label><input id="a2">
+<label for="city">City *</label><input id="city" required>
+<label for="st">State *</label><input id="st" required>
+<label for="zip">ZIP code *</label><input id="zip" required>
+<label for="cc">Country code *</label>
+<div class="row"><select id="cc" required><option value="">Select</option><option>+1 (US)</option><option>+44 (UK)</option><option>+52 (MX)</option><option>+61 (AU)</option></select>
+<input id="ph" type="tel" required placeholder="Mobile number" aria-label="Mobile number *"></div>
+<label for="ktn">Known Traveler Number (TSA PreCheck)</label><input id="ktn">
+<label for="sid">State ID number *</label><input id="sid" required>
+<label for="pc">Passport issuing country *</label><select id="pc" required><option value="">Select</option><option>United States</option><option>Canada</option><option>Mexico</option><option>United Kingdom</option></select>
+<button type="submit">Save traveler profile</button></form>
+<div id="out"></div>
+<script>document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('f').remove();document.getElementById('out').innerHTML='<h2>Traveler profile saved</h2><p>Profile ref SKY-5530.</p>';};</script></body></html>
