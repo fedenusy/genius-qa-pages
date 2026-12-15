@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Brightline Movers - Get a quote</title>
+<style>body{font-family:sans-serif;max-width:520px;margin:40px auto}label{display:block;margin:12px 0 4px}input,select{padding:8px;width:100%}button{margin-top:16px;padding:10px 16px}</style></head>
+<body><h1>Brightline Movers</h1><p>Test page: nothing is sent anywhere.</p>
+<form id="f"><label for="zip">ZIP code *</label><input id="zip" name="zip" required placeholder="12345">
+<label for="size">Home size *</label><select id="size" required><option value="">Select one</option><option>Studio</option><option>1 bedroom</option><option>2 bedrooms</option><option>3+ bedrooms</option></select>
+<button type="submit">See movers near me</button></form>
+<div id="out"></div>
+<script>document.getElementById('f').onsubmit=e=>{e.preventDefault();const z=document.getElementById('zip').value;if(!/^\d{5}$/.test(z)){document.getElementById('out').textContent='Enter a 5-digit ZIP code.';return;}document.getElementById('f').remove();document.getElementById('out').innerHTML='<h2>3 movers serve '+z+'</h2><p>Quote ref BLM-2281. Estimates from $640 for a '+document.getElementById('size')?.value+' move.</p>';};</script></body></html>
