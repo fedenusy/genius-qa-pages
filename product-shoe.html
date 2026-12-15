@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harbor Walker Shoe | Nowhere Test Outfitters</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Outfitters</h1>
+<section id="p">
+<h2>Harbor Walker Shoe</h2><p>$89.00</p>
+<style>.sw{width:36px;height:36px;border-radius:50%;margin-right:6px}[aria-pressed=true]{outline:3px solid #333}.sw:disabled{opacity:.25}</style>
+<fieldset><legend>Size*</legend><div id="sz"></div></fieldset>
+<fieldset><legend>Color*: <span id="cname">none picked</span></legend><div id="co"></div></fieldset>
+<fieldset id="wset" hidden><legend>Width*</legend><div id="wi"></div></fieldset>
+<p id="err" hidden style="color:#b00">Select a size, color and width</p>
+<button onclick="add()">Add to cart</button>
+</section>
+<section id="c" hidden>
+<h2>Cart</h2><p id="line"></p>
+<button onclick="chk()">Checkout</button>
+</section>
+<section id="k" hidden>
+<h2>Checkout</h2>
+<form onsubmit="return place()">
+<label>Card number <input name="card" autocomplete="off" required></label><br>
+<label>Expiration <input name="exp" placeholder="MM/YY" required></label><br>
+<label>CVC <input name="cvc" required></label><br>
+<button type="submit">Place order</button></form>
+</section>
+<h2 id="ok" hidden>Order placed. Confirmation NTO-41822.</h2>
+<script>
+function $(i){return document.getElementById(i)}
+var pick={size:"",color:"",width:""};
+var C={"Black/Gum":["#222","Medium","Wide"],"Sea Glass":["#8fc1b5","Medium"],"Brick":["#a4452c","Wide"],"Oatmeal":["#d9c9a8","Narrow","Medium","Wide"],"Plum":["#5d2e5c","Medium"]};
+var OUT={"10.5":["Plum"],"9":["Brick"]};
+function row(el,vals,key,make){el.innerHTML="";vals.forEach(function(v){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",pick[key]===v);make(b,v);
+ b.onclick=function(){pick[key]=v;$("err").hidden=true;draw()};el.appendChild(b);el.append(" ")})}
+function draw(){var out=OUT[pick.size]||[];if(out.indexOf(pick.color)>=0)pick.color="";
+ var ws=pick.color?C[pick.color].slice(1):[];if(ws.indexOf(pick.width)<0)pick.width="";
+ row($("sz"),["9","10","10.5","11"],"size",function(b,v){b.textContent=v});
+ row($("co"),Object.keys(C),"color",function(b,v){var o=out.indexOf(v)>=0;b.className="sw";b.style.background=C[v][0];b.title=v+(o?" - Sold out":"");b.setAttribute("aria-label",b.title);b.disabled=o});
+ $("cname").textContent=pick.color||"none picked";$("wset").hidden=!pick.color;
+ row($("wi"),ws,"width",function(b,v){b.textContent=v})}
+draw();
+function add(){if(!pick.size||!pick.color||!pick.width){$("err").hidden=false;return}$("p").hidden=true;$("line").textContent="Harbor Walker Shoe, size "+size+" × 1 · $89.00";$("c").hidden=false}
+function chk(){$("c").hidden=true;$("k").hidden=false}
+function place(){$("k").hidden=true;$("ok").hidden=false;return false}
+</script></body></html>
