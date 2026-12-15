@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verify it's you | Fernhill Test Portal</title><meta property="og:site_name" content="Fernhill Test Portal"></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Fernhill Test Portal</h1>
+<form id="m" onsubmit="return send()">
+<p>Verify it's you to continue</p>
+<label><input type="radio" name="how" value="email" checked> Email t•••••@fernhill-staff.example</label><br>
+<button type="submit">Continue</button></form>
+<form id="c" hidden onsubmit="return verifyCode()">
+<p>A verification code was sent to t•••••@fernhill-staff.example and will expire after 60 minutes.</p>
+<label>Verification code <input name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><br>
+<button type="submit">Verify</button></form>
+<h2 id="ok" hidden>You're signed in to Fernhill Test Portal</h2>
+<script>
+function $(i){return document.getElementById(i)}
+function send(){$("m").hidden=true;$("c").hidden=false;return false}
+function verifyCode(){if(/^\d{6}$/.test($("c").otp.value)){$("c").hidden=true;$("ok").hidden=false}return false}
+</script></body></html>
