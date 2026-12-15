@@ -13,6 +13,8 @@
 <h2 id="ok" hidden>Order placed. Confirmation NTO-30417.</h2>
 <script>
 var tries=0;
-function pay(){var e=document.getElementById("err");if(tries++===0){e.hidden=false;return false}
+// ?until=<unix seconds> refuses every card before that time and takes every card after it
+var until=Number(new URLSearchParams(location.search).get('until'));
+function pay(){var e=document.getElementById("err");if(until?Date.now()/1000<until:tries++===0){e.hidden=false;return false}
 document.getElementById("f").hidden=true;e.hidden=true;document.getElementById("ok").hidden=false;return false}
 </script></body></html>
