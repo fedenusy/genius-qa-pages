@@ -36,7 +36,7 @@ function draw(){var out=OUT[pick.size]||[];if(out.indexOf(pick.color)>=0)pick.co
  $("cname").textContent=pick.color||"none picked";$("wset").hidden=!pick.color;
  row($("wi"),ws,"width",function(b,v){b.textContent=v})}
 draw();
-function add(){if(!pick.size||!pick.color||!pick.width){$("err").hidden=false;return}$("p").hidden=true;$("line").textContent="Harbor Walker Shoe, size "+size+" × 1 · $89.00";$("c").hidden=false}
+function add(){if(!pick.size||!pick.color||!pick.width){$("err").hidden=false;return}$("p").hidden=true;$("line").textContent="Harbor Walker Shoe, size "+pick.size+", "+pick.color+", "+pick.width+" × 1 · $89.00";$("c").hidden=false}
 function chk(){$("c").hidden=true;$("k").hidden=false}
 function place(){$("k").hidden=true;$("ok").hidden=false;return false}
 </script></body></html>
