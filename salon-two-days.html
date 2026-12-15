@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Quarry Lane Barbers: book online</title>
+<style>body{font-family:sans-serif;max-width:640px;margin:24px auto}.row{display:block;margin:6px 0;padding:8px;border:1px solid #ccc;cursor:pointer;background:#fff;width:100%;text-align:left}.days button,.times button{margin:4px;padding:6px 10px}</style></head>
+<body>
+<p>Test page — not a real service.</p>
+<h2>Quarry Lane Barbers: book online</h2>
+<section id="s1"><h3>Select a service</h3><div id="services"></div></section>
+<section id="s2" hidden><h3>Select a barber</h3><div id="barbers"></div></section>
+<section id="s3" hidden><h3>Select a date and time</h3><p id="who"></p><p id="taken" role="alert"></p><button aria-label="Previous days" onclick="move(-2)">&lt;</button> <button aria-label="Next days" onclick="move(2)">&gt;</button><div id="days"></div><button onclick="move(2)">More Times</button></section>
+<form id="s4" hidden onsubmit="return book()"><h3>Your details</h3><p id="sum"></p>
+<label>First name <input name="first" required></label><br><label>Last name <input name="last" required></label><br>
+<label>Phone <input name="phone" type="tel" required></label><br><label>Email <input name="email" type="email" required></label><br>
+<button type="submit">Complete appointment</button></form>
+<h2 id="ok" hidden>Appointment confirmed. Confirmation QLB-2093.</h2>
+<script>
+const services=["Kids' Cut (12 & Under) · 30 min · $28","Men's Haircut (13 & Up) · 30 min · $45","Beard Trim · 20 min · $22","Haircut & Beard · 50 min · $62","Buzz Cut · 20 min · $30","Hot Towel Shave · 40 min · $48","Gray Blending · 45 min · $55","Long Hair Cut & Style · 60 min · $70"];
+const barbers=["Any available","Odessa","Tobiah","Rosalind","Marcus"];
+const cal=[["Wednesday Dec 16",["1:30 PM","2:30 PM"]],["Thursday Dec 17",["9:00 AM","11:00 AM","3:00 PM"]],["Friday Dec 18",[]],["Saturday Dec 19",["10:00 AM","12:00 PM"]],["Sunday Dec 20",["9:00 AM","10:30 AM"]],["Monday Dec 21",["9:30 AM","12:30 PM"]],["Tuesday Dec 22",["2:00 PM","4:30 PM"]],["Wednesday Dec 23",["9:00 AM"]]];
+let first=0,taken=false;
+let pick={};
+function show(id){for(const s of ["s1","s2","s3","s4","ok"])document.getElementById(s).hidden=(s!==id)}
+function rows(el,items,fn){el.innerHTML="";for(const t of items){const b=document.createElement("button");b.className="row";b.textContent=t;b.onclick=()=>fn(t);el.appendChild(b)}}
+rows(document.getElementById("services"),services,t=>{pick.service=t;show("s2")});
+rows(document.getElementById("barbers"),barbers,t=>{pick.barber=t;document.getElementById("who").textContent=pick.service.split(" · ")[0]+" with "+t;days();show("s3")});
+function days(){const d=document.getElementById("days");d.innerHTML="";for(const [day,times] of cal.slice(first,first+2)){const h=document.createElement("h4");h.textContent=day;d.appendChild(h);if(!times.length){const p=document.createElement("p");p.textContent="No open times";d.appendChild(p)}for(const t of times){const x=document.createElement("button");x.textContent=t;x.onclick=()=>{pick.day=day;pick.time=t;document.getElementById("sum").textContent=pick.service+" with "+pick.barber+", "+day+" at "+t;show("s4")};d.appendChild(x)}}}
+function move(by){first=Math.max(0,Math.min(cal.length-2,first+by));days()}
+// The first booking loses its time to someone else, once
+function book(){if(!taken){taken=true;const c=cal.find(([d])=>d===pick.day);c[1]=c[1].filter(t=>t!==pick.time);document.getElementById("taken").textContent="Sorry, "+pick.time+" on "+pick.day+" was just taken. Please pick another time.";days();show("s3")}else show("ok");return false}
+</script>
+</body>
+</html>
