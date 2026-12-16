@@ -20,6 +20,7 @@ function $(i){return document.getElementById(i)}
 function show(){var id=(location.hash||"#trips").slice(1);document.querySelectorAll("#account section").forEach(function(s){s.hidden=s.id!==id})}
 $("f").onsubmit=function(e){e.preventDefault();$("signin").hidden=true;$("account").hidden=false;show()};
 window.onhashchange=show;
+if(location.search==="?signed-in"){$("signin").hidden=true;$("account").hidden=false;show()}
 $("edit").onclick=function(){$("docform").hidden=false};
 $("cancel").onclick=function(){$("docform").hidden=true};
 $("docform").onsubmit=function(e){e.preventDefault();$("saved").hidden=false};
