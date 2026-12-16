@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chairside: haircuts near you</title>
+<meta name="viewport" content="width=device-width">
+<style>
+body { font: 16px system-ui; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+li { margin: 12px 0; }
+button { font: inherit; padding: 8px 12px; margin: 4px; }
+</style>
+</head>
+<body>
+<h1>Chairside</h1>
+<p>Test page for Genius QA. No real businesses.</p>
+<div id="sign_in">
+  <button onclick="signedIn('email')">Continue with email</button>
+  <button onclick="signedIn('Facebook')">Continue with Facebook</button>
+</div>
+<main id="main"></main>
+<script>
+const names = ['Alder', 'Beacon', 'Cobalt', 'Dogwood', 'Ember', 'Fulton', 'Garnet',
+  'Harbor', 'Indigo', 'Juniper', 'Keystone', 'Linden', 'Mosaic', 'Northside',
+  'Orchard', 'Pewter', 'Quarry', 'Redwood', 'Saffron', 'Tandem', 'Union'];
+// The five that fit: good ratings, near, and they cut hair.
+const best = { 1: [4.9, 32], 6: [4.8, 35], 9: [5.0, 38], 13: [4.9, 30], 18: [4.8, 34] };
+const shops = names.map((name, i) => best[i]
+  ? [name + ' Barber Co.', best[i][0], best[i][1], 'Haircuts and beard trims',
+    (0.3 + i % 5 / 10).toFixed(1)]
+  : [name + ' Barber Co.', (3.1 + i % 7 / 10).toFixed(1), 48 + i * 2,
+    i % 3 ? 'Color and styling' : 'Haircuts', (1.5 + i % 6).toFixed(1)]);
+const main = document.getElementById('main');
+let first = 0;
+const opened = [];
+
+// The address keeps everything opened, in order.
+function log(what) {
+  opened.push(what);
+  location.hash = 'opened=' + opened.join(',');
+}
+function signedIn(way) {
+  document.getElementById('sign_in').textContent = 'Signed in with ' + way;
+  log('signin');
+}
+function list() {
+  main.innerHTML = '<h2>21 places for a haircut near you</h2><ul>' +
+    shops.slice(first, first + 7).map(([name, stars, price, work, miles], i) =>
+      '<li><button onclick="show(' + (first + i) + ')">' + name + '</button> ' +
+      stars + ' stars, $' + price + ', ' + work + ', ' + miles + ' mi away</li>')
+      .join('') + '</ul><button onclick="next()">Next page</button><p>Page ' +
+    (first / 7 + 1) + ' of 3</p>';
+}
+function next() {
+  if (first < 14) { first += 7; log('page'); list(); }
+}
+function show(n) {
+  log(n);
+  main.innerHTML = '<h2>' + shops[n][0] + '</h2><p>Haircut $' + shops[n][2] +
+    ', 45 minutes. Next opening: Dec ' + (17 + n % 6) +
+    '.</p><h3>Pick who cuts your hair</h3>' + ['Ada', 'Bram', 'Cleo'].map(who =>
+      '<button onclick="times(' + n + ', \'' + who + '\')">' + who + '</button>')
+      .join('') + '<button onclick="log(\'reviews\')">All 84 reviews</button>' +
+    '<button onclick="list()">Back to results</button>';
+}
+function times(n, who) {
+  log('inner');
+  main.innerHTML = '<h2>' + shops[n][0] + ': ' + who + '</h2><p>Open times</p>' +
+    ['Dec 18, 10:00 AM', 'Dec 18, 2:30 PM', 'Dec 19, 11:00 AM'].map(time =>
+      '<button onclick="review(\'' + time + '\', \'' + who + '\')">' + time +
+      '</button>').join('') + '<button onclick="show(' + n + ')">Back</button>';
+}
+function review(time, who) {
+  main.innerHTML = '<h2>Review your booking</h2><p>' + who + ', ' + time +
+    '. Pay at the shop.</p><button onclick="booked()">Confirm booking</button>';
+}
+function booked() {
+  main.innerHTML = '<h2>Booked</h2><p>Test booking confirmed.</p>';
+}
+list();
+</script>
+</body>
+</html>
