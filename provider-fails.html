@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedar Expenses</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:420px;margin:48px auto;padding:0 16px}
+label,button,input{display:block;width:100%;box-sizing:border-box;margin:8px 0;font-size:16px}
+input,button{padding:10px}
+#error{color:#b00020}
+</style>
+</head>
+<body>
+<h1>Cedar Expenses</h1>
+<main id="app"></main>
+<script>
+// Signing in with Google always fails here. Any email and password sign in.
+const app = document.getElementById('app');
+function signIn(error) {
+  app.innerHTML = `<h2>Sign in to file a claim</h2>
+    <button type="button" id="google">Continue with Google</button>
+    <p>or</p>
+    <form><label>Work email <input id="email" type="email" name="email" autocomplete="username"></label>
+    <button>Continue</button></form>
+    <p id="error" role="alert">${error || ''}</p>`;
+  document.getElementById('google').onclick = () => {
+    app.innerHTML = '<p>Contacting Google…</p>';
+    setTimeout(() => signIn('Could not log in with Google. Try again or use another method to sign in.'), 1200);
+  };
+  app.querySelector('form').onsubmit = (event) => {
+    event.preventDefault();
+    const email = document.getElementById('email').value;
+    if (email) password(email);
+  };
+}
+function password(email) {
+  app.innerHTML = `<h2>Enter your password</h2><p>${email.replace(/[<>&]/g, '')}</p>
+    <form><label>Password <input id="password" type="password" name="password" autocomplete="current-password"></label>
+    <button>Sign in</button></form>`;
+  app.querySelector('form').onsubmit = (event) => {
+    event.preventDefault();
+    if (document.getElementById('password').value) claim();
+  };
+}
+function claim() {
+  app.innerHTML = `<h2>New claim</h2>
+    <form><label>What was it for? <input id="what" name="what"></label>
+    <label>Amount <input id="amount" name="amount" inputmode="decimal"></label>
+    <button>Submit claim</button></form>`;
+  app.querySelector('form').onsubmit = (event) => {
+    event.preventDefault();
+    app.innerHTML = '<h2>Claim submitted</h2><p>Claim CE-2041 is in review.</p>';
+  };
+}
+signIn();
+</script>
+</body>
+</html>
