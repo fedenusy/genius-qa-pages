@@ -18,3 +18,5 @@ Fictional test pages for QA of an AI browsing agent. They hold only made-up data
 - checkout-guest.html: checkout start with Sign in, Create account and Continue as guest; test login is `test@example.com` / `TestPass123!`, anything else shows "Incorrect email or password"
 - checkout-signin-required.html: the same checkout without guest; sign in (same test login) or create an account
 - salon-two-days.html: a booking whose calendar shows two days at a time, with arrows and a More Times button and one day with no times; the first booking says its time was just taken (once)
+- sign-in-northpass.html: a log-in form with Sign up and Continue with Northpass, a fictional provider that opens its own window: email, then a passkey page whose "Try another way" lists passkey, tap Yes on your phone (approves itself after 45 s), password (any 8+ characters) and security key
+- sign-in-northpass-frame.html: the same, with the provider's button inside a frame
