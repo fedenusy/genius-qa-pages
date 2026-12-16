@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in | Marlow Barbers</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Marlow Barbers</h1>
+<section id="signin"><h2>Log in</h2>
+<form onsubmit="return show('verify')"><label>Email <input name="email" type="email" autocomplete="off" required></label><br>
+<label>Password <input name="password" type="password" autocomplete="off" required></label><br><button type="submit">Log in</button></form>
+<p><button onclick="window.open(provider,'northpass','width=480,height=640')">Continue with Northpass</button></p>
+<p><button onclick="alert('Veldt Pay is down. Try another way.')">Continue with Veldt Pay</button></p></section>
+<section id="verify" hidden><h2>Verify Your Mobile Phone</h2><p>We need your mobile phone to finish your login.</p>
+<form onsubmit="return show('home')"><label>Enter email <input name="email2" type="email" required></label><br>
+<label>Country code <input name="cc" value="+1" size="4" required></label> <label>Mobile phone <input name="phone" type="tel" required></label><br><button type="submit">Continue</button></form></section>
+<section id="home" hidden><h2>Welcome back</h2><p>Your next haircut: Tuesday at 2 PM with Robin.</p></section>
+<script>
+// The provider lives on another site, as a real one does.
+var provider="https://raw.githack.com/fedenusy/genius-qa-pages/main/northpass/consent.html";
+function show(id){document.querySelectorAll("section").forEach(function(s){s.hidden=s.id!==id});return false}
+addEventListener("message",function(e){if(e.data&&e.data.northpass)show("verify")});
+</script></body></html>
