@@ -8,4 +8,4 @@
 <label>Proof of purchase (attach every receipt) <input name="proof" type="file" multiple accept="image/*,application/pdf" required></label><br>
 <button type="submit">Submit</button></form>
 <h2 id="ok" hidden></h2>
-<script>function go(){var f=document.getElementById("f"),o=document.getElementById("ok");o.textContent="Reimbursement submitted with proof: "+f.proof.files[0].name;f.hidden=true;o.hidden=false;return false}</script></body></html>
+<script>function go(){var f=document.getElementById("f"),o=document.getElementById("ok");o.textContent="Reimbursement submitted with "+f.proof.files.length+" receipts: "+[...f.proof.files].map(x=>x.name).join(", ")+". Confirmation RB-20418";f.hidden=true;o.hidden=false;return false}</script></body></html>
