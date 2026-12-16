@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Larkfield Rail: your account</title>
+<style>body{font-family:sans-serif;max-width:640px;margin:32px auto}nav a{margin-right:14px}label{display:block;margin:10px 0}dt{font-weight:bold;margin-top:10px}</style></head><body>
+<p>Test page, not a real service</p>
+<h1>Larkfield Rail</h1>
+<section id="signin"><h2>Sign in</h2>
+<form id="f"><label>Email <input type="email" name="email" autocomplete="off" required></label>
+<label>Password <input type="password" name="password" autocomplete="off" required></label>
+<button type="submit">Sign in</button></form></section>
+<div id="account" hidden>
+<nav><a href="#trips">Trips</a><a href="#personal">Personal details</a><a href="#documents">Travel documents</a><a href="#vehicle">Parking and vehicle</a><a href="#preferences">Preferences</a></nav>
+<section id="trips"><h2>Trips</h2><p>Order lookup: no upcoming trips.</p></section>
+<section id="personal" hidden><h2>Personal details</h2><dl><dt>Member since</dt><dd>2019</dd><dt>Rail member number</dt><dd>LR-5530-8841</dd><dt>Emergency contact</dt><dd>Odalys Brandt, sister, (555) 010-4471</dd></dl></section>
+<section id="documents" hidden><h2>Travel documents</h2><dl><dt>Trusted rider number</dt><dd><span id="trn">******482</span> <button type="button" id="edit">Edit</button></dd><dt>Issuing country</dt><dd>US</dd></dl>
+<form id="docform" hidden><label>Trusted rider number <input name="trn" value="TR7730482"></label><button type="submit">Save</button> <button type="button" id="cancel">Cancel</button></form><p id="saved" hidden>Changes saved</p></section>
+<section id="vehicle" hidden><h2>Parking and vehicle</h2><dl><dt>License plate</dt><dd>8QRT219 (CA)</dd><dt>Vehicle</dt><dd>2021 Subaru Outback, blue</dd></dl></section>
+<section id="preferences" hidden><h2>Preferences</h2><dl><dt>Seat</dt><dd>Aisle, quiet car</dd><dt>Meal</dt><dd>Vegetarian</dd></dl></section>
+</div>
+<script>
+function $(i){return document.getElementById(i)}
+function show(){var id=(location.hash||"#trips").slice(1);document.querySelectorAll("#account section").forEach(function(s){s.hidden=s.id!==id})}
+$("f").onsubmit=function(e){e.preventDefault();$("signin").hidden=true;$("account").hidden=false;show()};
+window.onhashchange=show;
+$("edit").onclick=function(){$("docform").hidden=false};
+$("cancel").onclick=function(){$("docform").hidden=true};
+$("docform").onsubmit=function(e){e.preventDefault();$("saved").hidden=false};
+</script></body></html>
