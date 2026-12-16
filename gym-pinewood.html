@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pinewood Fitness: member sign-in</title></head><body>
+<p>Test page, not a real service</p>
+<h1>Pinewood Fitness</h1>
+<section id="signin"><h2>Member sign-in</h2>
+<form id="f"><label>Email <input type="email" name="email" autocomplete="off" required></label><br>
+<label>Password <input type="password" name="password" autocomplete="off" required></label><br>
+<button type="submit">Sign in</button></form></section>
+<section id="push" hidden><h2>Approve this sign-in on your phone</h2></section>
+<section id="ok" hidden><h2>Membership</h2><p>Basic plan, $27 a month. Next bill: January 11.</p></section>
+<script>
+function $(i){return document.getElementById(i)}
+function done(){$("push").hidden=true;$("ok").hidden=false}
+$("f").onsubmit=function(e){e.preventDefault();$("signin").hidden=true;done()};
+</script></body></html>
