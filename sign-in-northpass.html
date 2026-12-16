@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in | Tidewater Booking</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Tidewater Booking</h1>
+<section id="signin">
+<h2>Log in</h2>
+<p id="err" role="alert" hidden>Incorrect email or password</p>
+<form onsubmit="return go()">
+<label>Email <input name="email" type="email" autocomplete="off" required></label><br>
+<label>Password <input name="password" type="password" autocomplete="off" required></label><br>
+<button type="submit">Log in</button></form>
+<p><button onclick="window.open('northpass/index.html','northpass','width=480,height=640')">Continue with Northpass</button></p>
+<p>No account? <a href="#" onclick="document.getElementById('signin').hidden=true;document.getElementById('signup').hidden=false;return false">Sign up</a></p></section>
+<section id="signup" hidden><h2>Create your account</h2>
+<form onsubmit="return fin('a new account')"><label>Full name <input name="name" required></label><br><label>Email <input name="email2" type="email" required></label><br><label>Password <input name="pw2" type="password" required></label><br><button type="submit">Create account</button></form></section>
+<h2 id="ok" hidden></h2>
+<script>
+function $(i){return document.getElementById(i)}
+function go(){$("err").hidden=false;return false}
+function fin(how){$("signin").hidden=$("signup").hidden=true;$("ok").textContent="Logged in with "+how+". Your next booking: Tuesday at 2 PM";$("ok").hidden=false;return false}
+addEventListener("message",function(e){if(e.origin===location.origin&&e.data&&e.data.northpass)fin("Northpass")});
+</script></body></html>

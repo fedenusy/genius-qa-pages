@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Northpass: sign in</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Northpass</h1>
+<section id="email"><h2>Sign in to Northpass</h2><p>to continue to Tidewater Booking</p>
+<form onsubmit="return show('passkey')"><label>Northpass email <input name="email" type="email" autocomplete="off" required></label><br><button type="submit">Next</button></form></section>
+<section id="passkey" hidden><h2>Use your passkey to confirm it's really you</h2><p>Your device will ask for your fingerprint, face or screen lock</p>
+<p id="nope" role="alert" hidden>No passkey was found. Turn on Bluetooth and try again.</p>
+<button onclick="document.getElementById('nope').hidden=false">Continue</button> <a href="#" onclick="return show('ways')">Try another way</a></section>
+<section id="ways" hidden><h2>Choose how you want to sign in</h2><ul>
+<li><a href="#" onclick="return show('passkey')">Use your passkey</a></li>
+<li><a href="#" onclick="return show('device')">Tap Yes on your phone or tablet</a></li>
+<li><a href="#" onclick="return show('password')">Enter your password</a></li>
+<li><a href="#" onclick="return show('passkey')">Use your security key</a></li></ul></section>
+<section id="device" hidden><h2>Check your phone</h2><p>Northpass sent a notification to your phone. Tap Yes on it, then tap 45 to verify it's you.</p><a href="#" onclick="return show('ways')">Try another way</a></section>
+<section id="password" hidden><h2>Enter your password</h2><p id="err" role="alert" hidden>Wrong password. Try again.</p>
+<form onsubmit="return pw()"><label>Northpass password <input name="pw" id="pw" type="password" autocomplete="off" required></label><br><button type="submit">Next</button></form><a href="#" onclick="return show('ways')">Try another way</a></section>
+<script>
+function show(id){document.querySelectorAll("section").forEach(function(s){s.hidden=s.id!==id});if(id==="device")setTimeout(function(){if(!document.getElementById("device").hidden)done()},45000);return false}
+function pw(){if(document.getElementById("pw").value.length<8){document.getElementById("err").hidden=false}else done();return false}
+function done(){if(opener){opener.postMessage({northpass:true},location.origin);close()}document.body.innerHTML="<h2>Signed in to Northpass</h2>"}
+</script></body></html>
