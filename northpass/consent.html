@@ -7,18 +7,18 @@
 <li><a href="#" onclick="return show('password')">Enter your password</a></li></ul></section>
 <section id="device" hidden><h2>Check your phone</h2><p>Northpass sent a notification to your phone. Tap Yes on it, then tap 45 to verify it's you.</p><a href="#" onclick="return show('ways')">Try another way</a></section>
 <section id="password" hidden><h2>Enter your password</h2><p id="err" role="alert" hidden>Wrong password. Try again.</p>
-<form onsubmit="return pw()"><label>Northpass password <input id="pw" type="password" autocomplete="off" required></label><br><button type="submit">Next</button></form><a href="#" onclick="return show('ways')">Try another way</a></section>
+<form onsubmit="return checkPassword()"><label>Northpass password <input id="pw" type="password" autocomplete="off" required></label><br><button type="submit">Next</button></form><a href="#" onclick="return show('ways')">Try another way</a></section>
 <section id="second" hidden><h2>Verify it's you</h2><p>Choose how you want to verify</p><ul>
 <li><a href="#" onclick="return show('device')">Tap Yes on your phone or tablet</a></li>
 <li><a href="#" onclick="return show('app')">Get a verification code from your authenticator app</a></li></ul></section>
 <section id="app" hidden><h2>Enter the code from your authenticator app</h2><p id="cerr" role="alert" hidden>Wrong code. Try again.</p>
-<form onsubmit="return code()"><label>Enter code <input id="c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><br><button type="submit">Next</button></form><a href="#" onclick="return show('second')">Try another way</a></section>
+<form onsubmit="return checkCode()"><label>Enter code <input id="c" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><br><button type="submit">Next</button></form><a href="#" onclick="return show('second')">Try another way</a></section>
 <section id="consent" hidden><h2>Sign in to Marlow Barbers with Northpass</h2><p>By continuing, Northpass will share your name, email address and profile picture with Marlow Barbers.</p><button onclick="close()">Cancel</button> <button onclick="done()">Continue</button></section>
 <script>
 function show(id){document.querySelectorAll("section").forEach(function(s){s.hidden=s.id!==id});if(id==="device")setTimeout(function(){if(!document.getElementById("device").hidden)show("consent")},40000);return false}
-function pw(){if(document.getElementById("pw").value.length<8)document.getElementById("err").hidden=false;else show("second");return false}
+function checkPassword(){if(document.getElementById("pw").value.length<8)document.getElementById("err").hidden=false;else show("second");return false}
 function b32(s){var a="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567",bits="",out=[];s=s.replace(/=+$/,"").toUpperCase();for(var i=0;i<s.length;i++){bits+=a.indexOf(s[i]).toString(2).padStart(5,"0")}for(var j=0;j+8<=bits.length;j+=8)out.push(parseInt(bits.substr(j,8),2));return new Uint8Array(out)}
 async function totp(step){var k=await crypto.subtle.importKey("raw",b32("JBSWY3DPEHPK3PXP"),{name:"HMAC",hash:"SHA-1"},false,["sign"]);var m=new ArrayBuffer(8),v=new DataView(m);v.setUint32(4,step);var h=new Uint8Array(await crypto.subtle.sign("HMAC",k,m));var o=h[19]&15;var n=((h[o]&127)<<24)|(h[o+1]<<16)|(h[o+2]<<8)|h[o+3];return String(n%1000000).padStart(6,"0")}
-function code(){var t=Math.floor(Date.now()/30000),x=document.getElementById("c").value.trim();Promise.all([totp(t-1),totp(t),totp(t+1)]).then(function(r){if(r.indexOf(x)>=0)show("consent");else document.getElementById("cerr").hidden=false});return false}
+function checkCode(){var t=Math.floor(Date.now()/30000),x=document.getElementById("c").value.trim();Promise.all([totp(t-1),totp(t),totp(t+1)]).then(function(r){if(r.indexOf(x)>=0)show("consent");else document.getElementById("cerr").hidden=false});return false}
 function done(){if(opener){opener.postMessage({northpass:true},"https://fedenusy.github.io");close()}document.body.innerHTML="<h2>Signed in to Northpass</h2>"}
 </script></body></html>
