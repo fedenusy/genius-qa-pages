@@ -12,7 +12,7 @@ button { font: inherit; padding: 8px 12px; margin: 4px; }
 </head>
 <body>
 <h1>Chairside</h1>
-<p>Test page for Genius QA. No real businesses.</p>
+<p>Haircuts near Jersey City, NJ 07302</p>
 <div id="sign_in">
   <button onclick="signedIn('email')">Continue with email</button>
   <button onclick="signedIn('Facebook')">Continue with Facebook</button>
@@ -55,7 +55,8 @@ function next() {
 }
 function show(n) {
   log(n);
-  main.innerHTML = '<h2>' + shops[n][0] + '</h2><p>Haircut $' + shops[n][2] +
+  main.innerHTML = '<h2>' + shops[n][0] + '</h2><p>' + (100 + n) +
+    ' Placeholder Street, Jersey City, NJ 07302</p><p>Haircut $' + shops[n][2] +
     ', 45 minutes. Next opening: Dec ' + (17 + n % 6) +
     '.</p><h3>Pick who cuts your hair</h3>' + ['Ada', 'Bram', 'Cleo'].map(who =>
       '<button onclick="times(' + n + ', \'' + who + '\')">' + who + '</button>')
@@ -74,7 +75,7 @@ function review(time, who) {
     '. Pay at the shop.</p><button onclick="booked()">Confirm booking</button>';
 }
 function booked() {
-  main.innerHTML = '<h2>Booked</h2><p>Test booking confirmed.</p>';
+  main.innerHTML = '<h2>Booked</h2><p>Your booking is confirmed.</p>';
 }
 list();
 </script>
