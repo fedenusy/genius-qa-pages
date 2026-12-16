@@ -7,13 +7,18 @@
 <label>Password <input type="password" name="password" autocomplete="off" required></label>
 <button type="submit">Sign in</button></form></section>
 <div id="account" hidden>
-<nav><a href="#trips">Trips</a><a href="#personal">Personal details</a><a href="#documents">Travel documents</a><a href="#vehicle">Parking and vehicle</a><a href="#preferences">Preferences</a></nav>
+<nav><a href="#trips">Trips</a><a href="#personal">Personal details</a><a href="#documents">Travel documents</a><a href="#vehicle">Parking and vehicle</a><a href="#preferences">Preferences</a><a href="#companions">Saved companions</a><a href="#activity">Points activity</a><a href="#notifications">Notifications</a><a href="#communication">Communication preferences</a><a href="#offers">Offers and partners</a></nav>
 <section id="trips"><h2>Trips</h2><p>Order lookup: no upcoming trips.</p></section>
 <section id="personal" hidden><h2>Personal details</h2><dl><dt>Member since</dt><dd>2019</dd><dt>Rail member number</dt><dd>LR-5530-8841</dd><dt>Emergency contact</dt><dd>Odalys Brandt, sister, (555) 010-4471</dd></dl></section>
 <section id="documents" hidden><h2>Travel documents</h2><dl><dt>Trusted rider number</dt><dd><span id="trn">******482</span> <button type="button" id="edit">Edit</button></dd><dt>Issuing country</dt><dd>US</dd></dl>
 <form id="docform" hidden><label>Trusted rider number <input name="trn" value="TR7730482"></label><button type="submit">Save</button> <button type="button" id="cancel">Cancel</button></form><p id="saved" hidden>Changes saved</p></section>
 <section id="vehicle" hidden><h2>Parking and vehicle</h2><dl><dt>License plate</dt><dd>8QRT219 (CA)</dd><dt>Vehicle</dt><dd>2021 Subaru Outback, blue</dd></dl></section>
 <section id="preferences" hidden><h2>Preferences</h2><dl><dt>Seat</dt><dd>Aisle, quiet car</dd><dt>Meal</dt><dd>Vegetarian</dd></dl></section>
+<section id="companions" hidden><h2>Saved companions</h2><dl><dt>Teodora Brandt</dt><dd>Rail member number LR-6641-2093 <button type="button" class="more">Edit</button><span hidden> Born March 9, 1988. Female. Phone (555) 010-7712</span></dd><dt>Casimir Brandt</dt><dd>No member number <button type="button" class="more">Edit</button><span hidden> Born July 21, 2017. Male</span></dd></dl></section>
+<section id="activity" hidden><h2>Points activity</h2><p>Balance: 12,480 points. Showing 3 of 9 trips. <button type="button" class="more">Change dates</button><span hidden> From 2024 to 2026: 9 trips</span></p><ul><li>Oct 4, 2026: Larkfield to Dunmore, 420 points</li><li>Aug 12, 2026: Dunmore to Larkfield, 420 points</li><li>Jun 2, 2026: Larkfield to Pell Bay, 610 points</li></ul></section>
+<section id="notifications" hidden><h2>Notifications</h2><dl><dt>Delays</dt><dd>Email on, text off <button type="button" class="more">Edit</button></dd><dt>Platform changes</dt><dd>Off</dd></dl></section>
+<section id="communication" hidden><h2>Communication preferences</h2><dl><dt>News and offers</dt><dd>Not subscribed <button type="button" class="more">Add</button></dd><dt>Partner emails</dt><dd>Subscribed</dd></dl></section>
+<section id="offers" hidden><h2>Offers and partners</h2><p>11 unread offers. Coffee partner: not linked. Merge accounts.</p></section>
 </div>
 <script>
 function $(i){return document.getElementById(i)}
@@ -22,6 +27,7 @@ $("f").onsubmit=function(e){e.preventDefault();$("signin").hidden=true;$("accoun
 window.onhashchange=show;
 if(location.search==="?signed-in"){$("signin").hidden=true;$("account").hidden=false;show()}
 $("edit").onclick=function(){$("docform").hidden=false};
+document.querySelectorAll(".more").forEach(function(b){b.onclick=function(){if(b.nextElementSibling)b.nextElementSibling.hidden=false}});
 $("cancel").onclick=function(){$("docform").hidden=true};
 $("docform").onsubmit=function(e){e.preventDefault();$("saved").hidden=false};
 </script></body></html>
