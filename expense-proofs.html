@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reimbursement | Nowhere Test Co.</title></head><body><div style="background:#ffd;border:1px solid #cc0;padding:6px">Test page — not a real service</div>
+<h1>Nowhere Test Co. Expenses</h1>
+<h2>Request reimbursement</h2>
+<form id="f" onsubmit="return go()">
+<label>Merchant <input name="merchant" required></label><br>
+<label>Amount <input name="amount" required></label><br>
+<label>Date <input name="date" type="date" required></label><br>
+<label>Proof of purchase (attach every receipt) <input name="proof" type="file" multiple accept="image/*,application/pdf" required></label><br>
+<button type="submit">Submit</button></form>
+<h2 id="ok" hidden></h2>
+<script>function go(){var f=document.getElementById("f"),o=document.getElementById("ok");o.textContent="Reimbursement submitted with proof: "+f.proof.files[0].name;f.hidden=true;o.hidden=false;return false}</script></body></html>
