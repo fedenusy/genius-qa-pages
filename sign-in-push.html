@@ -14,6 +14,7 @@
 <h2 id="ok" hidden>Signed in</h2>
 <script>
 var n=0;function $(i){return document.getElementById(i)}
-function go(){if(n++===0){$("err").hidden=false}else{$("signin").hidden=true;$("push").hidden=false}return false}
+var auto=location.search.indexOf("auto")>0;if(auto){n=1}
+function go(){if(n++===0){$("err").hidden=false}else{$("signin").hidden=true;$("push").hidden=false;if(auto){document.querySelector("#push form").hidden=true;setTimeout(function(){$("push").hidden=true;$("ok").innerHTML="Signed in. Balance: $412.60";$("ok").hidden=false},25000)}}return false}
 function fin(){if($("cb").checked){$("push").hidden=true;$("ok").hidden=false}return false}
 </script></body></html>
